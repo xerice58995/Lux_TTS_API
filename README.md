@@ -1,18 +1,9 @@
 
 ## 快速啟動 Lux-tts
 
-1. 使用Docker建立環境:
-   ```bash
-   docker build -t lux_api .
-   ```
-
-2. 啟動 API:
+1. 啟動 API:
     ```bash
-    docker run --rm --gpus all -d \
-        -p 10007:8000 \
-        -v /伺服器路徑/model_weights:/app/model_weights \
-        --name lux_test \
-        lux_api
+    docker compose up --build -d
     ```
 
 3. 測試API:
@@ -26,8 +17,7 @@
 
 4. 關閉 API:
     ```bash
-    docker stop lux_test 
-    docker rm lux_test
+    docker compose down
     ```
 
 ## 使用說明

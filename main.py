@@ -1,7 +1,7 @@
 import os
 import sys
 
-# 🚀 鎖定快取目錄
+#  鎖定快取目錄
 my_cache_dir = os.path.abspath("./model_weights")
 os.environ["HF_HOME"] = my_cache_dir
 os.environ["HF_HUB_CACHE"] = my_cache_dir
@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI):
 
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
-        torch.cuda.ipc_collect()  # 進階清理：清理進程間通訊的顯存
+        torch.cuda.ipc_collect()
 
 
 app = FastAPI(lifespan=lifespan)
@@ -117,16 +117,14 @@ def wav_to_file_response(wav, sr):
         subtype="PCM_16",
     )
 
-    # 自動把伺服器端的這個暫存檔消滅
     background_tasks = BackgroundTasks()
     background_tasks.add_task(os.remove, temp_file.name)
 
-    # 3. 回傳標準的檔案下載回應
     return FileResponse(
         path=temp_file.name,
         media_type="audio/wav",
-        filename="output.wav",  # 瀏覽器下載時看到的預設檔名
-        background=background_tasks,  # 綁定自動清理任務
+        filename="output.wav",
+        background=background_tasks,
     )
 
 
